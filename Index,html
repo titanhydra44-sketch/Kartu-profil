@@ -1,0 +1,450 @@
+
+Percakapan dengan Gemini
+bro ajarin saya github
+
+Siap, kita pelajari GitHub bareng-bareng langkah demi langkah lewat praktik dan diskusi.
+
+Singkatnya, kalau kamu sering mendengar Git dan GitHub, keduanya saling berkaitan tapi punya peran berbeda:
+
+🕰️ Git adalah sistem pencatat riwayat perubahan kode di komputermu (semacam save point di game, jadi kamu bisa balik ke versi sebelumnya kapan saja).
+
+☁️ GitHub adalah platform online tempat kamu menyimpan proyek Git tersebut, memamerkannya sebagai portofolio, atau mengerjakannya bareng tim.
+
+Supaya belajarnya pas dengan kebutuhanmu, ada beberapa jalur yang bisa kita pilih sebagai titik awal:
+
+🌱 Dasar-Dasar Git & GitHub: Memahami konsep inti seperti repository, commit, push, dan pull dari awal.
+
+🌿 Kolaborasi Tim: Fokus ke cara kerja bareng orang lain pakai branch dan Pull Request tanpa saling menimpa kode.
+
+🚀 Langsung Praktik Proyek: Bikin repositori pertamamu atau mengunggah kode proyek yang sudah kamu punya sekarang.
+
+Dari ketiga jalur di atas, mana yang paling menarik buat kamu mulai duluan—atau kamu sudah punya tujuan spesifik lain? Sekalian kasih tahu juga, apakah kamu sudah punya akun GitHub atau pernah pakai terminal/Git sebelumnya?
+
+apa saja fitur yang harus saya pelajari bro?
+
+Supaya nggak kewalahan, fitur-fitur GitHub paling enak dibagi jadi tiga tahap belajar:
+
+1. Dasar (Wajib dikuasai dulu) 🌱
+Repository (Repo): "Folder" utama tempat semua file proyek dan riwayat perubahannya disimpan.
+
+Commit, Push & Pull: Tiga aksi inti untuk mencatat perubahan (commit), mengirimnya ke GitHub (push), dan menarik update terbaru ke komputermu (pull).
+
+README.md: Halaman depan proyekmu—biasanya berisi penjelasan tentang proyek dan cara menjalankannya.
+
+2. Kolaborasi (Untuk kerja tim atau open source) 🌿
+Branch: Cabang terpisah supaya kamu bisa bereksperimen atau bikin fitur baru tanpa merusak kode utama.
+
+Pull Request (PR): Fitur untuk mengusulkan penggabungan kode dari branch-mu ke kode utama, sekaligus tempat tim berdiskusi dan mengecek kode (code review).
+
+Issues: Papan catatan untuk melacak bug, ide fitur baru, atau daftar tugas.
+
+3. Nilai Tambah (Bisa dipelajari belakangan) 🚀
+GitHub Pages: Hosting gratis untuk menampilkan website statis langsung dari repository-mu.
+
+GitHub Actions: Otomatisasi, misalnya menjalankan tes kode otomatis setiap kali kamu melakukan push.
+
+Untuk mulai dari tahap pertama, kamu sudah punya akun GitHub dan aplikasi Git di komputermu, atau kita bahas konsep Repository dan cara kerja Commit dulu?
+
+oke 1 dulu bro
+
+Inti dari tahap dasar Git & GitHub sebenarnya menyelesaikan satu masalah klasik: daripada menumpuk file bernama proyek_final, proyek_revisi, sampai proyek_beneran_final, kamu cukup punya satu folder proyek (repository) yang seluruh riwayat perubahannya dicatat rapi.
+
+Cara kerjanya terbagi menjadi empat zona, dari komputermu (Lokal) sampai ke GitHub (Remote):
+
+Zona	Lokasi	Aksi / Perintah	Analogi Gampangnya
+📁 Working Directory	Lokal (komputermu)	(edit file biasa)	Meja kerja tempat kamu bebas mengedit kode
+🧺 Staging Area	Lokal (komputermu)	git add	Keranjang pilih-pilih untuk menentukan file mana yang siap dicatat
+💾 Local Repository	Lokal (komputermu)	git commit	Save point di komputermu lengkap dengan catatan singkat apa yang berubah
+☁️ Remote Repository	Online (GitHub)	git push / git pull	Cadangan online — push mengirim commit baru ke GitHub, pull menarik update terbaru ke komputermu
+Perbedaan utamanya dengan layanan cloud seperti Google Drive adalah kendali: di Drive file biasanya langsung tersinkronisasi saat disimpan, sedangkan di Git kamu sendiri yang menentukan perubahan mana yang dipilih, kapan dikunci menjadi save point, dan kapan dikirim ke online.
+
+Nantinya di dalam repository itu juga biasanya ada README.md—semacam sampul depan otomatis di GitHub untuk menjelaskan isi dan cara menjalankan proyekmu.
+
+Untuk menguji alurnya, bayangkan kamu baru mengedit dua file di komputermu: index.html sudah selesai rapi, sedangkan style.css masih setengah jadi dan berantakan. Melihat empat zona di atas, urutan langkah apa yang akan kamu lakukan supaya hanya perubahan index.html yang tercatat dan akhirnya muncul di GitHub?
+
+coba latihan bikin project sederhana bro biar saya lakukan
+
+Kita buat proyek mini Kartu Profil (kartu-profil) — cukup 2–3 file sederhana, tapi langsung melatih alur dasar Git dan GitHub dari nol.
+
+🎯 Target Proyek
+Sebuah halaman profil singkat (pakai nama panggilan atau data fiktif saja biar aman):
+
+README.md — catatan singkat tentang proyek ini.
+
+index.html — isi halaman biodata sederhana, bebas sesuai kreasimu.
+
+style.css — file tampilan yang sengaja kita tambahkan di misi terakhir.
+
+🗺️ Tiga Misi Latihan
+Siapkan Repository: Buat repository baru di GitHub bernama kartu-profil (Public atau Private bebas). Kalau kamu mengerjakan lewat komputer, siapkan juga foldernya di lokal.
+
+Versi Pertama (Lokal → GitHub): Buat README.md dan index.html, lalu catat dan kirim keduanya melewati empat zona tadi (Working Directory → Staging Area → Local Repository → Remote Repository).
+
+Uji Kendali Git: Setelah versi pertama aman di GitHub, ubah index.html sampai beres dan buat file style.css yang sengaja belum selesai. Tugasmu: buat supaya hanya perubahan index.html yang tercatat dan terkirim ke GitHub, sementara style.css tetap menunggu di komputermu.
+
+Kita mulai dari Misi 1 dulu—kalau kamu sudah punya akun GitHub dan Git di komputermu, coba siapkan repository-nya dan ceritakan langkah atau perintah apa yang kamu pakai; kalau belum terpasang atau baru ingin lewat web GitHub saja, kabari biar kita sesuaikan jalurnya.
+
+bukan gitu bro coba kamu yang bikin saya yang lakukan bro
+
+Bahan proyeknya saya siapkan supaya kamu bisa langsung fokus praktik Git dan GitHub tanpa pusing memikirkan isi kodenya.
+
+📁 Bahan Tahap 1
+Buat satu folder bernama kartu-profil di komputermu, lalu buat dua file ini di dalamnya dan salin isinya:
+
+1. README.md
+
+Markdown
+# Kartu Profil
+
+Proyek latihan pertama untuk belajar alur dasar Git dan GitHub.
+2. index.html
+
+HTML
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kartu Profil</title>
+</head>
+<body>
+  <h1>Halo, saya sedang belajar GitHub!</h1>
+  <p>Ini adalah versi pertama proyek kartu profil saya.</p>
+</body>
+</html>
+🎯 Tugas yang Harus Kamu Lakukan
+Pastikan kedua file di atas tersimpan di dalam folder kartu-profil (cek nama dan ekstensinya supaya bukan .txt).
+
+Buat repository baru di GitHub bernama kartu-profil dalam keadaan kosong — biarkan opsi penambahan README tidak dicentang supaya tidak bentrok dengan file yang sudah kamu buat.
+
+Sambungkan folder lokal kartu-profil ke repository GitHub tersebut, lalu bawa kedua file melewati alur empat zona: Staging → Local Repository (commit) → Remote Repository (push). Di halaman repository kosong di GitHub biasanya ada petunjuk awal untuk membantu penyambungan lokal ke remote.
+
+Refresh halaman repository di GitHub dan pastikan README.md serta index.html sudah muncul di sana.
+
+(Update index.html dan file style.css untuk Tahap 2 akan saya siapkan begitu Tahap 1 ini berhasil.)
+
+Coba jalankan langkah 1–4 sekarang—kalau sudah beres atau mentok di salah satu langkah, tempelkan perintah/tampilan error-nya ke sini supaya kita bedah bareng.
+
+ngga jelas bro
+
+Instruksi sebelumnya memang terlalu loncat—belum ada kejelasan kamu mau praktik lewat browser saja atau Terminal, tapi sudah langsung disuruh menyambungkan folder ke GitHub tanpa langkah konkretnya.
+
+Biar lebih jelas, latihan kartu-profil tadi bisa dikerjakan lewat dua jalur:
+
+🌐 Lewat Browser GitHub: Tanpa install aplikasi dan tanpa mengetik perintah—cukup bikin repository di situs GitHub, lalu unggah atau buat filenya langsung di sana.
+
+💻 Lewat Terminal (Git di komputer): Menggunakan perintah ketikan (seperti git init, git add, git commit, dan git push) untuk benar-benar melatih alur empat zona tadi.
+
+Biar panduannya langsung pas dengan layar yang ada di depanmu, sekarang kamu sudah install Git / VS Code di komputer, atau baru pakai browser saja (dan kalau ada bagian tertentu yang paling bikin bingung, sebutkan sekalian)?
+
+saya awam sekali bro
+
+Paham—tadi memang terlalu loncat kalau baru mulai dari nol. Langsung ketemu kode HTML, Terminal, dan banyak istilah asing sekaligus pasti bikin bingung.
+
+Kita buang dulu semua istilah teknis, kode, dan instalasi aplikasi. Untuk tahap awal, cukup pegang dua gambaran sederhana ini dulu:
+
+📁 GitHub = mirip Google Drive khusus proyek, yang bisa kamu buka lewat browser biasa.
+
+🗂️ Repository = istilah GitHub untuk satu folder proyek.
+
+Isi di dalamnya juga belum perlu kode sama sekali—nanti latihan pertamamu cukup pakai file catatan teks biasa, dan semuanya tinggal klik tombol di browser.
+
+Supaya langkah selanjutnya pas dengan layar di depanmu, sekarang kamu sudah punya akun di github.com belum—dan lagi buka pakai HP atau laptop?
+
+sudah
+
+Karena akunnya sudah siap, misi pertamamu adalah membuat satu repository (folder proyek) langsung lewat browser, lengkap dengan satu file catatan awal (README.md)—belum perlu kode atau install aplikasi apa pun.
+
+(Letak tombol di layar HP dan laptop bisa sedikit berbeda, tapi nama menunya umumnya serupa.)
+
+1
+Buka halaman pembuatan repository baru
+Halaman utama github.com
+Pastikan kamu sudah masuk (login) ke github.com. Cari tombol hijau New atau Create repository di halaman utama—atau klik ikon + di bagian atas layar lalu pilih New repository.
+Verifikasi: Terbuka halaman formulir berjudul Create a new repository.
+
+2
+Beri nama dan pilih siapa yang boleh melihat
+Nama dan privasi
+Di kolom Repository name, ketik nama untuk folder latihanmu, misalnya latihan-pertama (gunakan huruf kecil dan tanda hubung sebagai pengganti spasi). Pada pilihan visibilitas, pilih Public kalau boleh dilihat siapa saja, atau Private kalau hanya untukmu sendiri.
+Verifikasi: Muncul keterangan bahwa nama tersebut tersedia (biasanya bertanda centang hijau).
+
+3
+Aktifkan file catatan awal (README)
+Sampul depan proyek
+Gulir sedikit ke bawah lalu cari bagian penambahan README (biasanya berupa tombol geser atau kotak centang Add README). Ubah ke posisi aktif supaya folder barumu tidak langsung kosong.
+Verifikasi: Opsi Add README tampak aktif/tercentang sebelum kamu menyimpan.
+
+4
+Simpan repository pertamamu
+Finalisasi
+Gulir sampai paling bawah, lalu klik tombol hijau Create repository.
+Verifikasi: Halaman berpindah ke isi folder latihan-pertama milikmu, dan file README.md terlihat di daftar file.
+
+Coba lakukan keempat langkah itu dulu, lalu kabari kalau README.md sudah muncul di halamanmu—kalau mentok di salah satu langkah, sebutkan saja bagian yang bikin bingung (dan kamu sedang membuka pakai HP atau laptop) supaya kita lanjut dari situ.
+
+oke sudah bro lanjut
+
+Folder proyek pertamamu (latihan-pertama) sudah jadi beserta file sampulnya (README.md).
+
+Langkah berikutnya adalah mengenal fitur inti GitHub: Commit. Kalau di aplikasi biasa kamu cukup menekan Save lalu tulisan lama langsung tertimpa, di GitHub setiap penyimpanan dikunci sebagai satu titik riwayat (save point) lengkap dengan pesan singkat tentang apa yang kamu ubah.
+
+Sekarang, misi keduamu adalah mengubah isi README.md langsung dari browser dengan 2–3 baris catatan versimu sendiri (misalnya siapa dirimu dan apa tujuanmu belajar GitHub), lalu menyimpannya sebagai commit:
+
+1
+Buka file README.md dalam mode edit
+Mulai dari halaman utama repository latihan-pertama
+Klik nama file README.md di daftar file. Setelah isinya tampil, cari ikon pensil (Edit this file) yang biasanya ada di pojok kanan atas area teks, lalu klik.
+
+2
+Tulis catatan versimu sendiri
+Tambahkan 2–3 baris teks biasa di bawah judul yang sudah ada—bebas pakai bahasamu sendiri (contohnya: nama panggilan dan alasanmu mencoba belajar GitHub). Tidak perlu kode atau simbol khusus dulu.
+
+3
+Simpan sebagai Commit dengan pesan perubahan
+Klik tombol hijau Commit changes... (biasanya di pojok kanan atas editor). Sebelum benar-benar tersimpan, akan muncul kotak kecil untuk mengisi Commit message—ganti atau tulis kalimat singkat yang merangkum apa yang baru kamu lakukan, lalu klik tombol konfirmasi Commit changes.
+
+4
+Lihat riwayat perubahanmu
+Kembali ke halaman utama folder latihan-pertama, lalu cari tulisan Commits (umumnya disertai ikon jam kecil di atas daftar file). Klik bagian itu, lalu klik judul pesan commit yang baru saja kamu buat untuk melihat rincian perubahannya.
+
+Kalau sudah sampai langkah keempat, ceritakan apa yang kamu lihat di dalam rincian commit tadi—dan menurutmu, apa bedanya menyimpan lewat Commit di GitHub dibanding menekan Save biasa di aplikasi catatan atau dokumen?
+
+sudah bro, coba bikin semacam web bro buat aku eksplor
+
+Siap! Saya akan membuatkan aplikasi web interaktif tunggal bernama Ruang Eksplorasi GitHub yang bisa langsung kamu buka dan mainkan di browser (baik lewat tombol Preview di sini maupun disimpan sebagai file HTML). Semuanya berupa simulasi aman di dalam memori, jadi kamu bebas bereksperimen mengedit file, membuat branch, Pull Request, hingga mencoba alur 4 zona Git tanpa takut merusak repository aslimu.
+
+Ruang Eksplorasi GitHub
+
+
+
+Saya sudah menyusun Ruang Eksplorasi GitHub dalam satu file index.html tanpa ketergantungan eksternal (ikon dan diagram memakai SVG inline) supaya cepat dibuka di HP maupun laptop.
+
+Di dalamnya kamu bisa langsung mencoba:
+
+Repository & Commit: Edit README.md, tambah/hapus file, simpan sebagai commit, lihat perubahan baris hijau/merah (Diff), intip kondisi folder di masa lalu, dan bandingkan Save Biasa vs Commit GitHub.
+
+Branch & Pull Request: Buat branch baru, lakukan commit yang langsung tergambar di diagram SVG, lalu gabungkan kembali ke main lewat Pull Request.
+
+Peta 4 Zona Git: Pindahkan index.html dan style.css dari Meja Kerja sampai GitHub Online sambil melihat perintah Git apa yang berjalan, termasuk simulasi git pull.
+
+Misi Eksplorasi & Kamus Mini: Checklist otomatis di samping (atau bawah pada layar HP) serta glosarium istilah dengan bahasa sehari-hari.
+
+oke tugas lanjutnya bro
+
+Sejauh ini kamu sudah menuntaskan tahap Repository dan Commit langsung di jalur utama (main) pada latihan-pertama.
+
+Sekarang kita naik satu langkah ke alur kerja yang umum dipakai di proyek nyata: Branch dan Pull Request (PR). Bayangkan main sebagai versi resmi proyekmu—kalau kamu ingin bereksperimen tanpa langsung mengubah versi resmi itu, kamu membuat salinan jalur terpisah (🌿 Branch), mengerjakan perubahan di sana, lalu mengajukan tinjauan sebelum menggabungkannya kembali (🔀 Pull Request).
+
+Kalau ingin mencoba aman dulu, kamu bisa menguji alur ini di tab Branch & Pull Request pada web simulasi tadi—atau langsung praktik di repository latihan-pertama milikmu lewat browser:
+
+1
+Buat branch percobaan baru dari main
+Halaman utama repository latihan-pertama
+Cari tombol dropdown bertuliskan main di area kiri atas daftar file. Ketik nama cabang baru sesuai eksperimenmu (huruf kecil dan tanda hubung sebagai pengganti spasi—tidak perlu sama persis dengan contoh mana pun), lalu pilih opsi untuk membuat branch baru dari main.
+
+2
+Ubah atau tambahkan satu file di branch baru
+Pastikan dropdown sudah menampilkan nama branch barumu, bukan main
+Lakukan perubahan kecil di README.md atau buat satu file catatan teks baru sesuai idemu sendiri (misalnya daftar hal yang ingin kamu pelajari). Simpan dengan Commit dan tulis pesan singkat yang menjelaskan alasan perubahan itu.
+
+3
+Buka Pull Request dan periksa perbandingan baris
+Kembali ke halaman utama repository. GitHub biasanya memunculkan spanduk dengan tombol Compare & pull request—jika belum muncul, kamu umumnya bisa membukanya dari tab Pull requests. Buat Pull Request baru lalu cek bagian Files changed untuk melihat baris hijau/merah yang berubah.
+
+4
+Gabungkan (Merge) perubahan ke main
+Setelah perubahan terlihat sesuai, klik tombol penggabungan (Merge pull request) dan konfirmasi. Kembali ke daftar file pada main untuk memastikan perubahanmu akhirnya masuk ke versi utama.
+
+Saat sudah sampai di langkah 3 nanti (tepat sebelum mengklik Merge), coba intip isi main lalu bandingkan dengan cabang barumu—menurutmu, masalah nyata apa yang bisa dicegah oleh jeda Branch → Pull Request seperti ini saat kamu mengerjakan proyek bersama orang lain?
+
+lanjut bro
+
+Dengan Repository, Commit, serta alur Branch → Pull Request → Merge, kamu sudah hampir menyelesaikan tahap kolaborasi. Fitur terakhir yang melengkapi tahap ini adalah Issues.
+
+📝 Mengenal Issues
+Kalau README.md berfungsi sebagai sampul depan proyek yang isinya cenderung tetap, Issues bisa dibayangkan sebagai papan catatan tugas, ide fitur baru, atau laporan bug. Setiap Issue memiliki dua status (Open saat belum selesai, Closed saat sudah beres) dan biasanya mendapat nomor unik otomatis seperti #1, #2, dan seterusnya agar mudah dirujuk saat berdiskusi.
+
+🎯 Misi: Satu Siklus Kerja Utuh
+Sekarang giliranmu menggabungkan semuanya di latihan-pertama dengan panduan yang lebih ringkas (kalau alur Branch dan Pull Request sebelumnya belum sempat selesai, kamu bisa langsung sekalian mempraktikkannya di sini):
+
+Buka tab Issues, lalu buat satu Issue baru berisi ide perubahan kecil yang ingin kamu tambahkan (misalnya menambah bagian target belajar atau catatan bebas di README.md). Perhatikan nomor Issue yang muncul.
+
+Kerjakan ide tersebut memakai alur yang sudah kamu kenal: buat Branch baru, ubah filenya, simpan sebagai Commit, lalu buka Pull Request menuju main.
+
+Di kolom deskripsi Pull Request, sisipkan frasa penghubung Closes #1 (sesuaikan angkanya dengan nomor Issue milikmu), lalu lakukan Merge ke main.
+
+Setelah Merge selesai, buka kembali tab Issues dan periksa apa yang berubah pada Issue yang tadi kamu buat.
+
+Setelah kamu coba, ceritakan apa yang terjadi pada status Issue tersebut—dan menurutmu, apa untungnya memisahkan catatan rencana/masalah di Issues dibanding menuliskan semuanya langsung di README.md?
+
+kasih aku project yang bisa aku kerjakan bro simple aj tinggal aku upload2 kamu sediakan bro
+
+Tiga file proyek Profil Mini (Link-in-Bio) sudah siap diunduh dan di-upload ke GitHub:
+
+Ikon HTML
+index
+ HTML 
+Ikon CSS
+style
+ CSS 
+Ikon JS
+script
+const htmlEl = document.documentElement;
+const themeToggle = document.getElementById("themeToggle");
+const greetBtn = document.getElementById("greetBtn");
+const greetText = document.getElementById("greetText");
+const toastEl = document.getElementById("toast");
+const placeholderLinks = document.querySelectorAll('a[data-placeholder="true"]');
+
+// Daftar sapaan yang muncul bergantian saat tombol diklik
+const greetings = [
+  "Halo! Halaman ini sudah hidup di web.",
+  "Keren, kamu berhasil upload 3 file ke GitHub!",
+  "Coba ganti nama 'Nama Kamu' di file index.html nanti.",
+  "Setiap perubahan yang kamu simpan jadi riwayat Commit."
+];
+
+let clickCount = 0;
+let toastTimer = null;
+
+function applyTheme(theme) {
+  htmlEl.setAttribute("data-theme", theme);
+  themeToggle.textContent = theme === "dark" ? "☀️ Mode Terang" : "🌙 Mode Gelap";
+  try {
+    localStorage.setItem("profil-mini-theme", theme);
+  } catch (e) {
+    // Abaikan jika browser membatasi penyimpanan lokal
+  }
+}
+
+function showToast(message) {
+  toastEl.textContent = message;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove("show");
+  }, 2600);
+}
+
+// Muat tema yang tersimpan sebelumnya
+try {
+  const savedTheme = localStorage.getItem("profil-mini-theme");
+  if (savedTheme === "dark" || savedTheme === "light") {
+    applyTheme(savedTheme);
+  }
+} catch (e) {
+  // Tetap gunakan mode terang default
+}
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(nextTheme);
+});
+
+greetBtn.addEventListener("click", () => {
+  const message = greetings[clickCount % greetings.length];
+  clickCount += 1;
+  greetText.textContent = `${message} (Klik ke-${clickCount})`;
+});
+
+placeholderLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    showToast("Link ini masih contoh — ganti tanda # di index.html!");
+  });
+});
+📁 Isi Proyek
+File	Peran
+index.html	Kerangka halaman, teks profil (NK, Nama Kamu, bio), dan daftar tombol link
+style.css	Tata letak kartu, ukuran, serta warna Mode Terang & Mode Gelap
+script.js	Tombol ganti tema, tombol sapaan interaktif, dan pesan kecil saat link contoh diklik
+(Catatan: README.md sengaja tidak saya buatkan supaya kamu bisa membuatnya sendiri pakai alur yang sudah kamu kuasai sebelumnya.)
+
+🎯 Misi: Upload & Online-kan Website Pertamamu
+Buat repository baru bernama profil-mini, set ke Public (untuk akun GitHub gratis, fitur hosting GitHub Pages umumnya memerlukan repositori Public), dan aktifkan opsi README.md.
+
+Upload ketiga file (index.html, style.css, dan script.js) lewat tombol Add file → Upload files di halaman utama repo. Pastikan nama file yang masuk tetap persis seperti di atas—bukan index (1).html dan bukan di dalam sub-folder—lalu simpan dengan Commit changes.
+
+Aktifkan GitHub Pages lewat tab Settings → menu Pages di bilah samping kiri. Pada bagian sumber (Build and deployment / Branch), pilih cabang main dan folder /(root), lalu klik Save. Tunggu sebentar (biasanya sekitar 1–2 menit) sampai muncul alamat website live milikmu.
+
+Kustomisasi pertama: Ubah teks Nama Kamu dan inisial NK pakai caramu sendiri (langsung Commit atau lewat Branch → Pull Request), lalu cek apakah halaman live-nya ikut berubah. (Isi README.md juga boleh kamu perbarui singkat sesuai deskripsi proyekmu.)
+
+Coba jalankan langkahnya sampai halamannya terbuka di browser—kalau sudah muncul atau ada bagian yang mentok, kabari ya. Sekalian tebak cepat: nanti kalau kamu cuma ingin mengubah warna kartu tanpa menyentuh teks biodata atau tombol sapaan, file mana yang perlu kamu edit dan kenapa GitHub tetap nyaman melacaknya sebagai Commit terpisah?
+
+
+
+
+
+
+
+Gemini adalah AI dan dapat membuat kesalahan.
+
+Designing a beginner-friendly link-in-bio website project
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Mini - Belajar GitHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <button id="themeToggle" class="theme-btn" type="button" aria-label="Ganti tema">
+      🌙 Mode Gelap
+    </button>
+
+    <section class="card">
+      <!-- GANTI inisial di bawah dengan inisial namamu -->
+      <div class="avatar" aria-hidden="true">NK</div>
+
+      <!-- GANTI nama dan bio singkat di bawah -->
+      <h1 class="name">Nama Kamu</h1>
+      <p class="bio">Pemula GitHub • Sedang belajar upload dan publikasi website pertama</p>
+
+      <nav class="links" aria-label="Daftar tautan">
+        <!-- GANTI tanda # dengan alamat link aslimu kalau nanti mau dipakai -->
+        <a href="#" class="link-btn" data-placeholder="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          <span>Profil GitHub Saya</span>
+        </a>
+
+        <a href="#" class="link-btn" data-placeholder="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Catatan Belajar</span>
+        </a>
+
+        <a href="#" class="link-btn" data-placeholder="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>Kontak / Email</span>
+        </a>
+      </nav>
+
+      <div class="interactive-box">
+        <button id="greetBtn" class="action-btn" type="button">👋 Klik untuk Sapaan</button>
+        <p id="greetText" class="greet-text" aria-live="polite">
+          Tombol ini jalan pakai file <strong>script.js</strong>!
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Proyek latihan sederhana • Di-upload lewat GitHub</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+index.html
+Menampilkan index.html.
